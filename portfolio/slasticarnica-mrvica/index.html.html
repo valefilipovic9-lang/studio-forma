@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="hr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slastičarnica Mrvica & Šlag | Zanatski kolači i torte u Zagrebu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (zaobljeni topli serif) & Quicksand (prijateljski zaobljeni sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vanilla: '#FFF9F2',
+                        cream: '#FFF1E2',
+                        blush: '#FDE8E9',
+                        berry: '#E86F7C',
+                        choco: {
+                            900: '#2E1A12',
+                            800: '#3B231A',
+                            700: '#543529',
+                        },
+                        pistachio: '#D8E8D5',
+                        pistachioDark: '#4D7348',
+                        caramel: '#D96B43',
+                        caramelHover: '#C25832',
+                    },
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'serif'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Prilagođeni scrollbar i nježne animacije */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D96B43;
+            border-radius: 9999px;
+        }
+        .glass-header {
+            background: rgba(255, 249, 242, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-7px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        .polka-bg {
+            background-image: radial-gradient(#E86F7C22 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+        }
+    </style>
+</head>
+<body class="bg-vanilla text-choco-800 font-sans antialiased selection:bg-berry selection:text-white">
+
+    <!-- Navigacijska traka -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-header border-b border-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 md:h-24">
+                
+                <!-- Simpatični prilagođeni SVG logo -->
+                <a href="#pocetna" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-blush border-2 border-berry/30 flex items-center justify-center shadow-xs group-hover:rotate-6 transition-transform">
+                        <!-- Cupcake SVG ikona -->
+                        <svg class="w-7 h-7 text-choco-800" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 21H27L24.5 31C24.2 32.1 23.2 33 22 33H14C12.8 33 11.8 32.1 11.5 31L9 21Z" fill="#D96B43"/>
+                            <path d="M14 21V33M18 21V33M22 21V33" stroke="#FFF9F2" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M7 20C7 16.5 9.8 14 13 14C13.5 11 16 9 19 9C22.2 9 24.8 11.4 25 14.5C27.5 15 29 17.2 29 20C29 21.7 27.7 23 26 23H10C8.3 23 7 21.7 7 20Z" fill="#FFF1E2" stroke="#3B231A" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="19" cy="6.5" r="2.8" fill="#E86F7C" stroke="#3B231A" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-choco-900 tracking-tight block leading-none">Mrvica & Šlag</span>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase text-caramel block mt-1">Zanatska slastičarnica • Zagreb</span>
+                    </div>
+                </a>
+
+                <!-- Desktop linkovi -->
+                <nav class="hidden lg:flex items-center space-x-7 text-[15px] font-semibold text-choco-800">
+                    <a href="#ponuda" class="hover:text-caramel transition-colors">Slatka ponuda</a>
+                    <a href="#torte-po-narudzbi" class="hover:text-caramel transition-colors">Torte po narudžbi</a>
+                    <a href="#nasa-prica" class="hover:text-caramel transition-colors">Naša priča</a>
+                    <a href="#lokacija" class="hover:text-caramel transition-colors">Lokacija & Kava</a>
+                </nav>
+
+                <!-- Desna strana: Društvene mreže + Slatka kutija + CTA -->
+                <div class="flex items-center space-x-2.5 sm:space-x-3">
+                    
+                    <!-- Inline SVG društvene mreže (uvijek vidljive) -->
+                    <div class="hidden sm:flex items-center space-x-2">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Pratite nas na Instagramu" class="w-10 h-10 rounded-full bg-blush hover:bg-berry text-choco-800 hover:text-white flex items-center justify-center transition-all duration-200 border border-berry/25">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Pratite nas na Facebooku" class="w-10 h-10 rounded-full bg-blush hover:bg-berry text-choco-800 hover:text-white flex items-center justify-center transition-all duration-200 border border-berry/25">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                            </svg>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="Pratite nas na TikToku" class="w-10 h-10 rounded-full bg-blush hover:bg-berry text-choco-800 hover:text-white flex items-center justify-center transition-all duration-200 border border-berry/25">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Gumb Slatka Kutija (košarica) -->
+                    <button onclick="toggleBoxDrawer()" class="relative inline-flex items-center space-x-2 px-4 py-2.5 rounded-full bg-pistachio hover:bg-pistachio/80 text-choco-900 font-bold text-sm transition-all border border-pistachioDark/20">
+                        <svg class="w-4 h-4 text-pistachioDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                            <path d="m3.3 7 8.7 5 8.7-5"/>
+                            <path d="M12 22V12"/>
+                        </svg>
+                        <span class="hidden md:inline">Slatka kutija</span>
+                        <span id="box-count" class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold bg-caramel text-white rounded-full">2</span>
+                    </button>
+
+                    <!-- Glavni CTA gumb -->
+                    <a href="#torte-po-narudzbi" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-caramel hover:bg-caramelHover text-white font-bold text-sm shadow-sm hover:shadow-md transition-all">
+                        Naruči tortu
+                    </a>
+
+                    <!-- Mobilni meni gumb -->
+                    <button id="mobile-menu-toggle" class="lg:hidden p-2.5 rounded-xl bg-cream text-choco-900" aria-label="Otvori izbornik">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobilni padajući izbornik -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-vanilla border-b border-cream px-6 pt-3 pb-6 space-y-3 shadow-lg">
+            <a href="#ponuda" class="block py-2 font-bold text-choco-900 hover:text-caramel">Slatka ponuda</a>
+            <a href="#torte-po-narudzbi" class="block py-2 font-bold text-choco-900 hover:text-caramel">Torte po narudžbi</a>
+            <a href="#nasa-prica" class="block py-2 font-bold text-choco-900 hover:text-caramel">Naša priča</a>
+            <a href="#lokacija" class="block py-2 font-bold text-choco-900 hover:text-caramel">Lokacija & Kava</a>
+            <div class="flex items-center space-x-3 pt-2">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-full bg-blush text-choco-900 font-bold text-xs flex items-center justify-center space-x-1.5">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-full bg-blush text-choco-900 font-bold text-xs flex items-center justify-center space-x-1.5">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                    <span>Facebook</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Sekcija -->
+    <section id="pocetna" class="pt-28 pb-16 md:pt-36 md:pb-24 polka-bg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Lijevi stupac: Tekst & Akcije -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blush border border-berry/30 text-choco-900 text-xs font-bold">
+                        <span>🥐</span>
+                        <span>Svježe pečeno svako jutro u Martićevoj 18, Zagreb</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-choco-900 leading-[1.12]">
+                        Gdje svaki zalogaj miriše na <span class="text-caramel italic">pravi maslac</span> i sreću.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-choco-700 font-medium leading-relaxed max-w-xl">
+                        Dobrodošli u <strong>Mrvicu & Šlag</strong> — malu zagrebačku oazu ručno rađenih kolača, hrskavih kroasana s pistacijom, kremastih eklera i najfinije specialty kave.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="#ponuda" class="px-8 py-4 rounded-full bg-caramel hover:bg-caramelHover text-white font-bold text-center shadow-lg shadow-caramel/25 transition-all hover:-translate-y-0.5">
+                            Pogledaj slatku ponudu
+                        </a>
+                        <button onclick="toggleBoxDrawer()" class="px-8 py-4 rounded-full bg-white hover:bg-cream text-choco-900 border-2 border-choco-800/15 font-bold text-center transition-all">
+                            Složi svoju kutiju kolača ✨
+                        </button>
+                    </div>
+
+                    <!-- Male oznake kvalitete -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-choco-800/10 max-w-lg">
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-choco-900">100%</p>
+                            <p class="text-xs font-semibold text-choco-700">Pravi maslac & bourbon vanilija</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-caramel">0%</p>
+                            <p class="text-xs font-semibold text-choco-700">Umjetnih smjesa i margarina</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-pistachioDark">4.9 ★</p>
+                            <p class="text-xs font-semibold text-choco-700">Više od 650 sretnih gostiju</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desni stupac: Razigrani foto kolaž -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg lg:max-w-none">
+                        <!-- Glavna slika -->
+                        <div class="rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl bg-blush aspect-[4/4] sm:aspect-[5/4]">
+                            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=85" 
+                                 onerror="this.src='https://placehold.co/800x650/FDE8E9/3B231A?text=Mrvica+%26+%C5%A0lag+Zagreb'"
+                                 alt="Šareni kolači i slastice iz slastičarnice Mrvica i Šlag" 
+                                 class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Plutajuća kartica gore lijevo -->
+                        <div class="animate-float hidden sm:flex items-center space-x-3 bg-white px-4 py-3 rounded-2xl shadow-xl border border-cream absolute -top-5 -left-6">
+                            <span class="text-2xl">🍓</span>
+                            <div>
+                                <p class="font-serif font-bold text-sm text-choco-900">Domaće jagode & mascarpone</p>
+                                <p class="text-xs text-choco-700 font-medium">Hit tjedna u vitrini!</p>
+                            </div>
+                        </div>
+
+                        <!-- Plutajuća kartica dolje desno -->
+                        <div class="bg-pistachio px-5 py-3.5 rounded-2xl shadow-xl border-2 border-white absolute -bottom-5 right-2 sm:-right-4 max-w-[230px]">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl">🥐</span>
+                                <span class="font-serif font-bold text-sm text-choco-900">Topli kroasani</span>
+                            </div>
+                            <p class="text-xs text-choco-800 font-medium mt-1">Svako jutro od 07:30h uz svježe mljevenu kavu.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interaktivni Jelovnik: Naše slatke kreacije -->
+    <section id="ponuda" class="py-16 md:py-24 bg-white rounded-t-[3rem] shadow-xs border-t border-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-pistachio text-pistachioDark text-xs font-bold uppercase tracking-wider mb-3">Dnevna vitrina</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-choco-900">Naše slatke kreacije</h2>
+                <p class="text-sm sm:text-base text-choco-700 font-medium mt-3">
+                    Kliknite na <strong>+ U kutiju</strong> i složite vlastiti paket kolača za ponijeti ili za druženje s ekipom!
+                </p>
+            </div>
+
+            <!-- Filter kartice po kategorijama -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12" id="category-filters">
+                <button onclick="filterMenu('sve')" data-cat="sve" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-choco-800 text-white transition-all">
+                    Sve slastice ✨
+                </button>
+                <button onclick="filterMenu('kolaci')" data-cat="kolaci" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-vanilla hover:bg-cream text-choco-800 border border-cream transition-all">
+                    🍰 Kolači & Monoporcije
+                </button>
+                <button onclick="filterMenu('peciva')" data-cat="peciva" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-vanilla hover:bg-cream text-choco-800 border border-cream transition-all">
+                    🥐 Kroasani & Peciva
+                </button>
+                <button onclick="filterMenu('macarons')" data-cat="macarons" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-vanilla hover:bg-cream text-choco-800 border border-cream transition-all">
+                    🍬 Macarons & Sitni kolači
+                </button>
+            </div>
+
+            <!-- Grid kartica slastica (generira se putem JS-a radi interaktivnosti) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+                <!-- Kartice se pune dinamički -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Interaktivni Konfigurator: Torte po narudžbi -->
+    <section id="torte-po-narudzbi" class="py-16 md:py-24 bg-blush/60 border-y border-berry/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Lijeva strana: Konfigurator -->
+                <div class="lg:col-span-7 bg-white rounded-[2.2rem] p-6 sm:p-10 shadow-xl border border-berry/20">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-blush text-berry text-xs font-bold uppercase tracking-wider">Rođendani, krštenja & proslave</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-choco-900 mt-2">Dizajniraj svoju tortu</h2>
+                    <p class="text-sm text-choco-700 font-medium mt-2 mb-7">
+                        Odaberi veličinu, biskvit i kremu, a mi ćemo je ispeći i ukrasiti baš po tvojoj želji.
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- 1. Veličina torte -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-choco-800 mb-2.5">1. Veličina torte (broj šnita)</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="selectCakeOption('size', 'Mala (10-12 šnita)', 42)" class="cake-size-btn active p-3 rounded-2xl border-2 border-caramel bg-vanilla text-left transition-all">
+                                    <p class="font-bold text-sm text-choco-900">Mala</p>
+                                    <p class="text-xs text-choco-700">10–12 šnita</p>
+                                    <p class="text-xs font-bold text-caramel mt-1">42,00 €</p>
+                                </button>
+                                <button type="button" onclick="selectCakeOption('size', 'Srednja (16-18 šnita)', 58)" class="cake-size-btn p-3 rounded-2xl border-2 border-cream bg-white hover:border-caramel/50 text-left transition-all">
+                                    <p class="font-bold text-sm text-choco-900">Srednja</p>
+                                    <p class="text-xs text-choco-700">16–18 šnita</p>
+                                    <p class="text-xs font-bold text-caramel mt-1">58,00 €</p>
+                                </button>
+                                <button type="button" onclick="selectCakeOption('size', 'Velika (24-28 šnita)', 78)" class="cake-size-btn p-3 rounded-2xl border-2 border-cream bg-white hover:border-caramel/50 text-left transition-all">
+                                    <p class="font-bold text-sm text-choco-900">Velika</p>
+                                    <p class="text-xs text-choco-700">24–28 šnita</p>
+                                    <p class="text-xs font-bold text-caramel mt-1">78,00 €</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Okus biskvita i kreme -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-choco-800 mb-2.5">2. Omiljena kombinacija okusa</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" onclick="selectCakeOption('flavor', 'Pistacija & Malina', 4)" class="cake-flavor-btn active p-3.5 rounded-2xl border-2 border-caramel bg-vanilla flex items-center justify-between transition-all">
+                                    <span class="text-sm font-bold text-choco-900">💚 Pistacija & Malina</span>
+                                    <span class="text-xs font-bold text-pistachioDark">+4 €</span>
+                                </button>
+                                <button type="button" onclick="selectCakeOption('flavor', 'Trostruka Belgijska Čokolada', 0)" class="cake-flavor-btn p-3.5 rounded-2xl border-2 border-cream bg-white hover:border-caramel/50 flex items-center justify-between transition-all">
+                                    <span class="text-sm font-bold text-choco-900">🍫 Trostruka Čokolada</span>
+                                    <span class="text-xs font-semibold text-choco-600">Uključeno</span>
+                                </button>
+                                <button type="button" onclick="selectCakeOption('flavor', 'Vanilija, Jagoda & Mascarpone', 0)" class="cake-flavor-btn p-3.5 rounded-2xl border-2 border-cream bg-white hover:border-caramel/50 flex items-center justify-between transition-all">
+                                    <span class="text-sm font-bold text-choco-900">🍓 Jagoda & Vanilija</span>
+                                    <span class="text-xs font-semibold text-choco-600">Uključeno</span>
+                                </button>
+                                <button type="button" onclick="selectCakeOption('flavor', 'Slani Karamel & Lješnjak', 3)" class="cake-flavor-btn p-3.5 rounded-2xl border-2 border-cream bg-white hover:border-caramel/50 flex items-center justify-between transition-all">
+                                    <span class="text-sm font-bold text-choco-900">🍯 Slani Karamel & Lješnjak</span>
+                                    <span class="text-xs font-bold text-pistachioDark">+3 €</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Natpis na torti i datum -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-choco-800 mb-1.5">Natpis na torti (opcionalno)</label>
+                                <input type="text" id="cake-message" placeholder="Npr. Sretan 25. rođendan Mia!" class="w-full px-4 py-3 rounded-xl bg-vanilla border border-cream focus:border-caramel focus:outline-none text-sm font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-choco-800 mb-1.5">Datum preuzimanja</label>
+                                <input type="date" id="cake-date" class="w-full px-4 py-3 rounded-xl bg-vanilla border border-cream focus:border-caramel focus:outline-none text-sm font-medium">
+                            </div>
+                        </div>
+
+                        <!-- Sažetak cijene i slanje upita -->
+                        <div class="pt-4 border-t border-cream flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-semibold text-choco-700">Okvirna cijena torte:</p>
+                                <p id="cake-total-price" class="font-serif text-3xl font-bold text-choco-900">46,00 €</p>
+                            </div>
+                            <button type="button" onclick="submitCakeOrder()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-caramel hover:bg-caramelHover text-white font-bold text-sm shadow-md transition-all">
+                                Pošalji narudžbu torte 🎂
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desna strana: Slika torte i objašnjenje -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="rounded-[2.2rem] overflow-hidden border-8 border-white shadow-xl aspect-[4/4]">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" 
+                             onerror="this.src='https://placehold.co/700x700/FFF1E2/3B231A?text=Torte+Po+Narud%C5%BEbi'"
+                             alt="Čokoladna torta s malinama iz naše radionice" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="bg-white/90 rounded-2xl p-5 border border-berry/20 flex items-start space-x-3.5">
+                        <span class="text-2xl">💡</span>
+                        <p class="text-xs sm:text-sm text-choco-800 font-medium leading-relaxed">
+                            <strong>Mali savjet:</strong> Torte po narudžbi najbolje je rezervirati barem <strong>3 dana unaprijed</strong>. Svaka torta dolazi u čvrstoj poklon kutiji s ukrasnom vrpcom.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Naša priča & Kutak za kavu -->
+    <section id="nasa-prica" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" 
+                     onerror="this.src='https://placehold.co/500x600/FFF1E2/3B231A?text=Svje%C5%BEi+Kroasani'"
+                     alt="Svježe pečeni kroasani" class="w-full h-64 sm:h-80 object-cover rounded-3xl shadow-md">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" 
+                     onerror="this.src='https://placehold.co/500x600/FDE8E9/3B231A?text=Specialty+Kava'"
+                     alt="Specialty kava i kolač" class="w-full h-64 sm:h-80 object-cover rounded-3xl shadow-md mt-8">
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-cream text-caramel text-xs font-bold uppercase tracking-wider">Naša priča</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-choco-900 leading-tight">
+                    Nastalo iz ljubavi prema bakinim bilježnicama i francuskom slastičarstvu
+                </h2>
+                <p class="text-sm sm:text-base text-choco-700 font-medium leading-relaxed">
+                    <strong>Mrvica & Šlag</strong> otvorile su dvije prijateljice u srcu Zagreba s jednostavnom idejom: stvoriti toplo mjesto bez pretencioznosti, gdje se svaka krema kuha polako na pari, a bademi i lješnjaci peku u našoj pećnici prije mljevenja.
+                </p>
+                <p class="text-sm sm:text-base text-choco-700 font-medium leading-relaxed">
+                    Uz kolače poslužujemo vrhunsku zagrebačku specialty prženu kavu, domaće limunade s mentom i pravu gustu vruću čokoladu zimi.
+                </p>
+
+                <!-- Recenzija gosta -->
+                <div class="bg-pistachio/60 p-6 rounded-3xl border border-pistachioDark/15 mt-4">
+                    <div class="flex items-center space-x-1 text-caramel text-sm mb-2">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="font-serif italic text-base sm:text-lg text-choco-900">
+                        "Kroasan s pistacijom i kremšnite s pravom vanilijom su čista poezija! Najdraže mjesto za subotnju jutarnju kavu u Zagrebu."
+                    </p>
+                    <p class="text-xs font-bold text-choco-700 mt-2">— Luka M., Zagreb</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Tamno čokoladni s jasno vidljivim društvenim mrežama) -->
+    <footer id="lokacija" class="bg-choco-900 text-cream pt-16 pb-10 rounded-t-[3rem]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-choco-700">
+                
+                <!-- Stupac 1: Brend & Društvene mreže -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-2xl bg-blush flex items-center justify-center">
+                            <span class="text-xl">🧁</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold text-white block leading-none">Mrvica & Šlag</span>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-berry block mt-1">Zagreb</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream/80 leading-relaxed">
+                        Zanatska slastičarnica i coffee kutak. Svaki dan svježi kolači, kroasani i torte po narudžbi.
+                    </p>
+
+                    <!-- Jasno vidljivi gumbi za društvene mreže -->
+                    <div class="pt-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-pistachio mb-3">Pratite slatke novosti:</p>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-full bg-choco-800 hover:bg-berry text-white border border-cream/20 transition-all text-xs font-bold">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-full bg-choco-800 hover:bg-berry text-white border border-cream/20 transition-all text-xs font-bold">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                                </svg>
+                                <span>Facebook</span>
+                            </a>
+                            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" class="w-10 h-10 rounded-full bg-choco-800 hover:bg-berry text-white border border-cream/20 flex items-center justify-center transition-all">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stupac 2: Brzi linkovi -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-white mb-4">Istraži</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/80 font-medium">
+                        <li><a href="#ponuda" class="hover:text-berry transition-colors">Dnevna vitrina kolača</a></li>
+                        <li><a href="#torte-po-narudzbi" class="hover:text-berry transition-colors">Konfigurator torti</a></li>
+                        <li><a href="#nasa-prica" class="hover:text-berry transition-colors">Naša priča i sastojci</a></li>
+                        <li><button onclick="toggleBoxDrawer()" class="hover:text-berry transition-colors">Složi slatku kutiju</button></li>
+                    </ul>
+                </div>
+
+                <!-- Stupac 3: Lokacija -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-white mb-4">Posjeti nas</h4>
+                    <ul class="space-y-3 text-sm text-cream/80 font-medium">
+                        <li>📍 Martićeva ulica 18,<br>10000 Zagreb</li>
+                        <li>📞 +385 1 5512 890</li>
+                        <li>✉️ bok@mrvicaislag.hr</li>
+                    </ul>
+                </div>
+
+                <!-- Stupac 4: Radno vrijeme -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-white mb-4">Radno vrijeme</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/80 font-medium">
+                        <li class="flex justify-between">
+                            <span>Pon – Pet:</span>
+                            <span class="text-white font-bold">07:30 – 20:30</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Subota:</span>
+                            <span class="text-white font-bold">08:00 – 21:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Nedjelja:</span>
+                            <span class="text-pistachio font-bold">09:00 – 15:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center sm:flex sm:justify-between sm:items-center text-xs text-cream/60 font-medium">
+                <p>© 2026 Slastičarnica Mrvica & Šlag Zagreb. Pečeno s ljubavlju.</p>
+                <p class="mt-2 sm:mt-0">Svi alergeni jasno su istaknuti u vitrini.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bočna ladica: Slatka kutija (Košarica) -->
+    <div id="box-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleBoxDrawer()" class="fixed inset-0 bg-choco-900/60 backdrop-blur-xs"></div>
+        <div class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-vanilla shadow-2xl border-l border-cream flex flex-col justify-between p-6 z-10">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-cream">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-choco-900">Tvoja slatka kutija 🎁</h3>
+                        <p class="text-xs text-choco-700 font-medium">Preuzimanje u Martićevoj 18, Zagreb</p>
+                    </div>
+                    <button onclick="toggleBoxDrawer()" class="p-2 rounded-full bg-cream hover:bg-blush text-choco-900" aria-label="Zatvori kutiju">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Lista odabranih kolača -->
+                <div id="box-items-list" class="py-5 space-y-3 max-h-[55vh] overflow-y-auto">
+                    <!-- Dinamički sadržaj -->
+                </div>
+            </div>
+
+            <!-- Ukupno i rezervacija kutije -->
+            <div class="pt-4 border-t border-cream space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-bold text-choco-700">Ukupno za kutiju:</span>
+                    <span id="box-total-price" class="font-serif text-2xl font-bold text-choco-900">0,00 €</span>
+                </div>
+                <button onclick="checkoutBox()" class="w-full py-3.5 rounded-full bg-caramel hover:bg-caramelHover text-white font-bold text-sm shadow-md transition-all">
+                    Rezerviraj kutiju za preuzimanje ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal Obavijest (umjesto alert()) -->
+    <div id="toast-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-choco-900/65 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-2 border-pistachio space-y-4">
+            <div id="toast-emoji" class="text-4xl">🎂</div>
+            <h3 id="toast-title" class="font-serif text-2xl font-bold text-choco-900">Narudžba zaprimljena!</h3>
+            <p id="toast-desc" class="text-sm text-choco-700 font-medium leading-relaxed"></p>
+            <button onclick="closeToastModal()" class="px-8 py-3 rounded-full bg-choco-800 hover:bg-choco-900 text-white font-bold text-sm transition-colors">
+                Super, hvala!
+            </button>
+        </div>
+    </div>
+
+    <!-- Interaktivna JavaScript logika -->
+    <script>
+        // Podaci o slasticama u ponudi
+        const pastries = [
+            {
+                id: 1,
+                name: "Kroasan s pistacijom",
+                category: "peciva",
+                price: 3.80,
+                badge: "Najprodavanije",
+                badgeColor: "bg-pistachio text-pistachioDark",
+                desc: "Hrskavo lisnato tijesto od pravog maslaca punjeno bogatom kremom od sicilijanske pistacije.",
+                img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                name: "Jagoda & Vanilija Tart",
+                category: "kolaci",
+                price: 4.90,
+                badge: "Sezonski hit",
+                badgeColor: "bg-blush text-berry",
+                desc: "Prhka košarica od badema, svilenkasta krema od bourbon vanilije i svježe domaće jagode.",
+                img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                name: "Čokoladni Ekler s lješnjakom",
+                category: "kolaci",
+                price: 4.20,
+                badge: "Preporuka",
+                badgeColor: "bg-cream text-caramel",
+                desc: "Choux tijesto punjeno praline kremom od pečenih lješnjaka i preliveno tamnom čokoladom.",
+                img: "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 4,
+                name: "Kutijica 6 Macaronsa",
+                category: "macarons",
+                price: 9.50,
+                badge: "Poklon paket",
+                badgeColor: "bg-blush text-berry",
+                desc: "Odabir naših najfinijih okusa: malina, pistacija, slani karamel, limun, čokolada i ruža.",
+                img: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 5,
+                name: "Zagrebačka Kremšnita 2.0",
+                category: "kolaci",
+                price: 4.50,
+                badge: "Klasik",
+                badgeColor: "bg-cream text-caramel",
+                desc: "Karameizirano lisnato tijesto, lagana krema od žumanjaka i vanilije te oblak tučenog slatkog vrhnja.",
+                img: "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 6,
+                name: "Cimet Rolica s krem sirom",
+                category: "peciva",
+                price: 3.50,
+                badge: "Toplo iz pećnice",
+                badgeColor: "bg-cream text-caramel",
+                desc: "Mekano brioche tijesto s cejlonskim cimetom, smeđim šećerom i laganom glazurom od vanilije.",
+                img: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 7,
+                name: "Choux au Craquelin Vanilija",
+                category: "kolaci",
+                price: 4.10,
+                badge: "Novo",
+                badgeColor: "bg-pistachio text-pistachioDark",
+                desc: "Hrskavi francuski princes uštipak s diplomate kremom od madagaskarske vanilije.",
+                img: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 8,
+                name: "Malina & Bijela Čokolada Kocke",
+                category: "macarons",
+                price: 5.20,
+                badge: "Za dijeljenje",
+                badgeColor: "bg-blush text-berry",
+                desc: "Sočni brownie od bijele čokolade s osvježavajućim slojem malina (porcija od 4 zalogaja).",
+                img: "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        // Početno stanje Slatke kutije (2 artikla unutra da korisnik odmah vidi kako radi)
+        let sweetBox = [
+            { id: 1, name: "Kroasan s pistacijom", price: 3.80, qty: 1 },
+            { id: 2, name: "Jagoda & Vanilija Tart", price: 4.90, qty: 1 }
+        ];
+
+        // Renderiranje kartica slastica
+        function renderMenu(category = 'sve') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'sve' ? pastries : pastries.filter(p => p.category === category);
+            
+            grid.innerHTML = filtered.map(item => `
+                <div class="group bg-vanilla rounded-3xl overflow-hidden border border-cream hover:border-caramel/40 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-cream">
+                        <img src="${item.img}" 
+                             onerror="this.src='https://placehold.co/600x450/FFF1E2/3B231A?text=${encodeURIComponent(item.name)}'"
+                             alt="${item.name}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold ${item.badgeColor} shadow-xs">
+                            ${item.badge}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-serif text-lg font-bold text-choco-900 leading-snug">${item.name}</h3>
+                                <span class="font-serif text-lg font-bold text-caramel whitespace-nowrap">${item.price.toFixed(2).replace('.', ',')} €</span>
+                            </div>
+                            <p class="text-xs text-choco-700 font-medium mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <button onclick="addToBox(${item.id})" class="mt-5 w-full py-2.5 px-4 rounded-full bg-white hover:bg-caramel text-choco-900 hover:text-white border border-choco-800/15 hover:border-caramel font-bold text-xs transition-all flex items-center justify-center space-x-1.5 shadow-2xs">
+                            <span>+ Dodaj u slatku kutiju</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filtriranje po kategorijama
+        function filterMenu(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-choco-800 text-white transition-all";
+                } else {
+                    btn.className = "filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-vanilla hover:bg-cream text-choco-800 border border-cream transition-all";
+                }
+            });
+            renderMenu(category);
+        }
+
+        // Upravljanje Slatkom kutijom
+        function addToBox(id) {
+            const product = pastries.find(p => p.id === id);
+            const existing = sweetBox.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                sweetBox.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+            }
+            updateBoxUI();
+        }
+
+        function changeBoxQty(id, delta) {
+            const idx = sweetBox.findIndex(item => item.id === id);
+            if (idx > -1) {
+                sweetBox[idx].qty += delta;
+                if (sweetBox[idx].qty <= 0) {
+                    sweetBox.splice(idx, 1);
+                }
+            }
+            updateBoxUI();
+        }
+
+        function updateBoxUI() {
+            const countEl = document.getElementById('box-count');
+            const listEl = document.getElementById('box-items-list');
+            const totalEl = document.getElementById('box-total-price');
+
+            const totalQty = sweetBox.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = sweetBox.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalQty;
+            totalEl.textContent = totalPrice.toFixed(2).replace('.', ',') + ' €';
+
+            if (sweetBox.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-sm text-choco-700 py-8">Tvoja slatka kutija je trenutno prazna. Odaberi nešto fino iz ponude! 🍰</p>`;
+                return;
+            }
+
+            listEl.innerHTML = sweetBox.map(item => `
+                <div class="flex items-center justify-between bg-white p-3.5 rounded-2xl border border-cream">
+                    <div>
+                        <p class="font-bold text-sm text-choco-900">${item.name}</p>
+                        <p class="text-xs font-semibold text-caramel">${(item.price * item.qty).toFixed(2).replace('.', ',')} €</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="changeBoxQty(${item.id}, -1)" class="w-7 h-7 rounded-full bg-cream hover:bg-blush font-bold text-choco-900">-</button>
+                        <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="changeBoxQty(${item.id}, 1)" class="w-7 h-7 rounded-full bg-cream hover:bg-pistachio font-bold text-choco-900">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleBoxDrawer() {
+            const drawer = document.getElementById('box-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function checkoutBox() {
+            if (sweetBox.length === 0) return;
+            toggleBoxDrawer();
+            showToast(
+                "🎁",
+                "Slatka kutija je rezervirana!",
+                "Tvoji svježi kolači bit će spakirani u našu prepoznatljivu pastelnu kutiju i spremni za preuzimanje u Martićevoj 18 za 20 minuta."
+            );
+        }
+
+        // Konfigurator torti po narudžbi
+        let cakeState = {
+            sizeName: 'Mala (10-12 šnita)',
+            sizePrice: 42,
+            flavorName: 'Pistacija & Malina',
+            flavorExtra: 4
+        };
+
+        function selectCakeOption(type, name, priceVal) {
+            if (type === 'size') {
+                cakeState.sizeName = name;
+                cakeState.sizePrice = priceVal;
+                document.querySelectorAll('.cake-size-btn').forEach(btn => {
+                    btn.classList.remove('border-caramel', 'bg-vanilla');
+                    btn.classList.add('border-cream', 'bg-white');
+                });
+                event.currentTarget.classList.remove('border-cream', 'bg-white');
+                event.currentTarget.classList.add('border-caramel', 'bg-vanilla');
+            } else if (type === 'flavor') {
+                cakeState.flavorName = name;
+                cakeState.flavorExtra = priceVal;
+                document.querySelectorAll('.cake-flavor-btn').forEach(btn => {
+                    btn.classList.remove('border-caramel', 'bg-vanilla');
+                    btn.classList.add('border-cream', 'bg-white');
+                });
+                event.currentTarget.classList.remove('border-cream', 'bg-white');
+                event.currentTarget.classList.add('border-caramel', 'bg-vanilla');
+            }
+            const total = cakeState.sizePrice + cakeState.flavorExtra;
+            document.getElementById('cake-total-price').textContent = total.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function submitCakeOrder() {
+            const msg = document.getElementById('cake-message').value || 'Bez natpisa';
+            const total = (cakeState.sizePrice + cakeState.flavorExtra).toFixed(2).replace('.', ',');
+            showToast(
+                "🎂",
+                "Upit za tortu je poslan!",
+                `Odabrano: ${cakeState.sizeName}, okus ${cakeState.flavorName} (${msg}). Okvirna cijena: ${total} €. Javit ćemo ti se uskoro za potvrdu detalja!`
+            );
+        }
+
+        // Custom Toast Modal (bez alert())
+        function showToast(emoji, title, desc) {
+            document.getElementById('toast-emoji').textContent = emoji;
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+            const modal = document.getElementById('toast-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeToastModal() {
+            const modal = document.getElementById('toast-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Mobilni izbornik
+        document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        });
+
+        // Postavi zadani datum za tortu (+3 dana od danas)
+        const cakeDateInput = document.getElementById('cake-date');
+        if (cakeDateInput) {
+            const d = new Date();
+            d.setDate(d.getDate() + 3);
+            cakeDateInput.value = d.toISOString().split('T')[0];
+        }
+
+        // Inicijalno učitavanje
+        renderMenu('sve');
+        updateBoxUI();
+    </script>
+</body>
+</html>
